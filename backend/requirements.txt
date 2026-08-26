@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+google-genai
+send2trash
+psutil
+python-dotenv
+pydantic
