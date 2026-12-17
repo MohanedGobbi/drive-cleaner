@@ -103,6 +103,33 @@ export function InboxIcon(props) {
   );
 }
 
+export function AppsIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="3" width="6" height="6" rx="1.2" />
+      <rect x="11" y="3" width="6" height="6" rx="1.2" />
+      <rect x="3" y="11" width="6" height="6" rx="1.2" />
+      <rect x="11" y="11" width="6" height="6" rx="1.2" />
+    </svg>
+  );
+}
+
+export function MoveIcon(props) {
+  return (
+    <svg {...base} width={13} height={13} {...props}>
+      <path d="M10 3v14M10 3 6.5 6.5M10 3l3.5 3.5M10 17l-3.5-3.5M10 17l3.5-3.5" />
+    </svg>
+  );
+}
+
+export function XIcon(props) {
+  return (
+    <svg {...base} width={14} height={14} {...props}>
+      <path d="M5 5l10 10M15 5 5 15" />
+    </svg>
+  );
+}
+
 export function KeyIcon(props) {
   return (
     <svg {...base} {...props}>

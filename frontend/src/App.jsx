@@ -2,8 +2,9 @@ import { useState } from 'react';
 import Dashboard from './pages/Dashboard';
 import ScanView from './pages/ScanView';
 import Duplicates from './pages/Duplicates';
+import Apps from './pages/Apps';
 import Settings from './pages/Settings';
-import { DriveIcon, ScanIcon, DuplicatesIcon, SettingsIcon } from './components/icons';
+import { DriveIcon, ScanIcon, DuplicatesIcon, AppsIcon, SettingsIcon } from './components/icons';
 import { useWebSocket } from './hooks/useWebSocket';
 import './index.css';
 
@@ -11,6 +12,7 @@ const NAV_ITEMS = [
   { id: 'dashboard', label: 'Drives', icon: DriveIcon },
   { id: 'scan', label: 'Scan', icon: ScanIcon },
   { id: 'dupes', label: 'Duplicates', icon: DuplicatesIcon },
+  { id: 'apps', label: 'Apps', icon: AppsIcon },
   { id: 'settings', label: 'Settings', icon: SettingsIcon },
 ];
 
@@ -30,6 +32,7 @@ function App() {
       case 'dashboard': return <Dashboard />;
       case 'scan': return <ScanView />;
       case 'dupes': return <Duplicates />;
+      case 'apps': return <Apps />;
       case 'settings': return <Settings />;
       default: return <Dashboard />;
     }

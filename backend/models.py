@@ -49,9 +49,12 @@ class Recommendation(BaseModel):
     priority_score: float
 
 class ActionRequest(BaseModel):
-    action: str
-    source_path: str
+    action: str  # "move", "delete", "batch_move", "batch_delete", "uninstall_app"
+    source_path: Optional[str] = None
+    source_paths: Optional[List[str]] = None
     target_path: Optional[str] = None
+    uninstall_command: Optional[str] = None
+    app_name: Optional[str] = None
 
 class DuplicateFile(BaseModel):
     path: str
@@ -62,3 +65,12 @@ class DuplicateGroup(BaseModel):
     hash: str
     size_per_file: int
     files: List[DuplicateFile]
+
+class AppInfo(BaseModel):
+    name: str
+    publisher: Optional[str] = None
+    version: Optional[str] = None
+    install_location: Optional[str] = None
+    install_date: Optional[str] = None
+    estimated_size: int = 0  # bytes
+    uninstall_command: str

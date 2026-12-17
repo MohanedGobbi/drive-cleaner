@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FolderIcon, ChevronRightIcon, ArrowUpRightIcon, TrashIcon } from './icons';
+import { FolderIcon, ChevronRightIcon, ArrowUpRightIcon, TrashIcon, MoveIcon } from './icons';
 
 const MOVABLE = new Set(['games', 'media', 'dev_project']);
 const DELETABLE = new Set(['dev_dependencies', 'junk']);
@@ -26,13 +26,14 @@ export function formatBytes(bytes) {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
 }
 
-function FolderRow({ node, depth }) {
+function FolderRow({ node, depth, selected, onToggle, onDelete, onMove }) {
   const [expanded, setExpanded] = useState(false);
   const children = (node.children || [])
     .filter(c => c.size >= 1048576)
     .sort((a, b) => b.size - a.size);
   const hasChildren = children.length > 0;
   const pill = categoryPill(node.category);
+  const isSelected = selected.has(node.path);
 
   return (
     <>
@@ -41,6 +42,13 @@ function FolderRow({ node, depth }) {
         style={{ paddingLeft: `calc(var(--spacing-lg) + ${depth * 20}px)`, cursor: hasChildren ? 'pointer' : 'default' }}
         onClick={() => hasChildren && setExpanded(e => !e)}
       >
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onClick={(e) => e.stopPropagation()}
+          onChange={() => onToggle(node.path)}
+          aria-label={`Select ${node.name}`}
+        />
         <span className={`list-row-chevron ${expanded ? 'expanded' : ''}`} style={{ visibility: hasChildren ? 'visible' : 'hidden' }}>
           <ChevronRightIcon />
         </span>
@@ -58,20 +66,28 @@ function FolderRow({ node, depth }) {
           </span>
         )}
         <span className="list-row-meta">{formatBytes(node.size)}</span>
+        <div className="row-actions">
+          <button className="icon-button" title={`Move ${node.name}`} aria-label={`Move ${node.name}`} onClick={(e) => { e.stopPropagation(); onMove(node); }}>
+            <MoveIcon />
+          </button>
+          <button className="icon-button danger" title={`Delete ${node.name}`} aria-label={`Delete ${node.name}`} onClick={(e) => { e.stopPropagation(); onDelete(node); }}>
+            <TrashIcon />
+          </button>
+        </div>
       </div>
       {expanded && children.map(child => (
-        <FolderRow key={child.path} node={child} depth={depth + 1} />
+        <FolderRow key={child.path} node={child} depth={depth + 1} selected={selected} onToggle={onToggle} onDelete={onDelete} onMove={onMove} />
       ))}
     </>
   );
 }
 
-export default function FolderTree({ nodes }) {
+export default function FolderTree({ nodes, selected = new Set(), onToggle = () => {}, onDelete = () => {}, onMove = () => {} }) {
   const sorted = [...nodes].sort((a, b) => b.size - a.size);
   return (
     <div className="list-group">
       {sorted.map(node => (
-        <FolderRow key={node.path} node={node} depth={0} />
+        <FolderRow key={node.path} node={node} depth={0} selected={selected} onToggle={onToggle} onDelete={onDelete} onMove={onMove} />
       ))}
     </div>
   );

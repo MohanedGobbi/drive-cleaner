@@ -10,6 +10,7 @@ from backend.analyzer import GeminiAnalyzer
 from backend.duplicates import DuplicateFinder
 from backend.executor import Executor
 from backend.models import ActionRequest
+from backend.apps import list_installed_apps
 
 app = FastAPI(title="Drive Cleaner API")
 
@@ -44,6 +45,10 @@ def get_drives():
             except OSError:
                 continue
     return drives
+
+@app.get("/api/apps")
+def get_apps():
+    return [app.model_dump() for app in list_installed_apps()]
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
